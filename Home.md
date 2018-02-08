@@ -2,25 +2,25 @@
 
 - [Overview](#overview)
 - [Scenario](#scenario)
-- [Program](#program)
-    - [bitcoin](#bitcoin)
-        - [Build](#bitcoin-build)
-        - [Configuration](#bitcoin-configuration)
-    - [bitcoinj](#bitcoinj)
-        - [Build](#bitcoinj-build)
-        - [Configuration](#bitcoinj-configuration)
-    - [txrelay](#txrelay)
 - [Nodes](#nodes)
 - [Network](#network)
 - [Transaction](#transaction)
 - [Procedure](#procedure)
 - [Details](#details)
     - [Deploying Full Nodes](#deploying-full-nodes)
+        - [Program](#bitcoin-program)
+        - [Build](#bitcoin-build)
+        - [Configuration](#bitcoin-configuration)
+        - [Running](#bitcoin-run)
     - [Deploying SPV Nodes](#deploying-spv-nodes)
+        - [Program](#bitcoinj-program)
+        - [Build](#bitcoinj-build)
+        - [Configuration](#bitcoinj-configuration)
+        - [Running](#bitcoinj-run)
     - [Running txrelay](#running-txrelay)
+    - [Confirming P2P Network Connection](#confirming-p2p-network-connection)
     - [Preparing Network Measurement](#preparing-network-measurement)
     - [Configuration of Mining](#configuration-of-mining)
-    - [Confirming P2P Network Connection](#confirming-p2p-network-connection)
 
 # Overview
 
@@ -42,18 +42,79 @@ Functionalities implemented are the following:
     - 4) Original version of BSafe.network
     - 5) BSafe.network + PoW Hash Changed + archiveHash enabled + ECDSA 384bit
 
-# Program
+# Nodes
 
-## bitcoin
+- Deploy full nodes (bitcoind) and SPV nodes (bitcoinj) for each scenario.
+- At least 2 full nodes and 1 SPV node are required.
+- The number of nodes should be the same at all the networks (bsafenetlt1/2/3/4/5).
 
-Modifications to the original bitcoin (full node)
+# Network
+
+- bsafenetlt1: Original version of BSafe.network
+- bsafenetlt2: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100
+- bsafenetlt3: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100, appending archiveHash from the height of 200
+
+# Transaction
+
+- bsafenetlt4: Original version of BSafe.network with ECDSA 256bit transactions
+- bsafenetlt5: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100, appending archiveHash from the height of 200, transactions with ECDSA 384bit
+
+# Procedure
+
+## Scenario 1) - 3)
+
+1. [Deploy full nodes](#deploying-full-nodes)
+    - performed by the administrator of each node (at least 2 nodes) 
+2. [Deploy SPV nodes](#deploying-SPV-nodes)
+    - performed by the administrator of each node (at least 1 node) 
+3. [Confirm P2P Network Connection](#confirming-p2p-network-connection)
+    - performed by the administrator of each node
+4. [Prepare network measurement](#preparing-network-measurement)
+    - performed by the administrator of each node
+5. [Start mining](#configuration-of-mining)
+    - performed by the administrator of the full nodes
+6. Stop after the number of blocks reaches to 300.
+7. Submit the results of network measurement
+    - performed by the administrator of each node
+
+## Scenario 4) - 5)
+
+1. [Deploy full nodes](#deploying-full-nodes)
+    - performed by the administrator of each node (at least 2 nodes) 
+2. [Deploy SPV nodes](#deploying-SPV-nodes)
+    - performed by the administrator of each node (at least 1 node) 
+3. [Run txrelay](#running-txrelay)
+    - performed by one administrator of all the nodes
+4. [Confirm P2P Network Connection](#confirming-p2p-network-connection)
+    - performed by the administrator of each node
+5. [Prepare network measurement](#preparing-network-measurement)
+    - performed by the administrator of each node
+6. [Start mining](#configuration-of-mining)
+    - performed by the administrator of the full nodes
+7. Stop after the number of blocks reaches to 300.
+8. Submit the results of network measurement
+    - performed by the administrator of each node
+
+# Details
+
+<a name="deploying-full-nodes">
+## Deploying Full Nodes
+
+This procedure will be performed by the administrator of each node.
+
+The administrator deploys bitcoin (a modification to the original bitcoin).
+The administrator sets the network name (bsafenetlt1/bsafenetlt2/bsafenetlt3/bsafenetlt4/bsafenetlt5) as an option,
+and deploys the full nodes for each scenario.
+
+<a name="bitcoin-program">
+### Program
 
 - GitHub URL (TBD)
-    - tag bsafe-long-term-20180126: BSafe.network + PoW Hash Changed + archiveHash enabled
+    - tag bsafe-long-term-20180130: BSafe.network + PoW Hash Changed + archiveHash enabled
         - bsafenetlt1: Original version of BSafe.network
         - bsafenetlt2: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100
         - bsafenetlt3: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100, appending archiveHash from the height of 200
-    - tag bsafe-long-term-201801xx(TBD): BSafe.network + PoW Hash Changed + archiveHash enabled + ECDSA key length changed
+    - tag bsafe-long-term-201802xx(TBD): BSafe.network + PoW Hash Changed + archiveHash enabled + ECDSA key length changed
         - bsafenetlt4: Original version of BSafe.network with ECDSA 256bit transactions
         - bsafenetlt5: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100, appending archiveHash from the height of 200, transactions with ECDSA 384bit
 
@@ -69,7 +130,7 @@ Extract the source code from GitHub
 ```
 $ git clonet https://.../bitcoin
 $ cd bitcoin
-$ git checkout bsafe-long-term-20180126 # Use the latest version from the above tag
+$ git checkout bsafe-long-term-20180130 # Use the latest version from the above tag
 $ ./autogen.sh
 $ ./configure
 $ make
@@ -102,7 +163,14 @@ rpcallowip=0.0.0.0/0
 
 rpcuser=user
 rpcpassword=password
+seednode=202.16.211.119 # IP address of the seed node
 ```
+
+NOTE) The administrator should change the IP address of the seed node according to their environment.
+The IP address of the seed node described here is the one of Toho University.
+
+<a name="bitcoin-run">
+### Running
 
 start bitcoind
 ```
@@ -114,16 +182,33 @@ execute a command by bitcoin-cli
 $ bitcoin/src/bitcoin-cli -datadir=data-1 generate 1
 ```
 
-## bitcoinj
+The administrator creates a data directory and a configuration file.
+```
+$ mkdir bsafenetlt1-a
+$ vi bsafenetlt1-a/bitcoin.conf
+$ bitcoin/src/bitcoind -datadir=bsafenetlt1-a --daemon
+```
 
-Modifications to the original bitcoinj (SPV node).
+NOTE) Change bsafenetlt1 according to the network.
+
+<a name="deploying-spv-nodes">
+## Deploying SPV Nodes
+
+This procedure will be performed by the administrator of each node.
+
+The administrator deploys bitcoinj (a modification to the original bitcoinj).
+The administrator sets the network name (bsafenetlt1/bsafenetlt2/bsafenetlt3/bsafenetlt4/bsafenetlt5) as an option,
+and deploys the SPV nodes for each scenario.
+
+<a name="bitcoinj-program">
+### Program
 
 - GitHub URL (TBD)
-    - tag bsafe-long-term-20180126: BSafe.network + PoW Hash Changed + archiveHash enabled
+    - tag bsafe-long-term-20180130: BSafe.network + PoW Hash Changed + archiveHash enabled
         - bsafenetlt1: Original version of BSafe.network
         - bsafenetlt2: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100
         - bsafenetlt3: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100, appending archiveHash from the height of 200
-    - tag bsafe-long-term-201801xx(TBD): BSafe.network + PoW Hash Changed + archiveHash enabled + ECDSA key length changed
+    - tag bsafe-long-term-201802xx(TBD): BSafe.network + PoW Hash Changed + archiveHash enabled + ECDSA key length changed
         - bsafenetlt4: Original version of BSafe.network with ECDSA 256bit transactions
         - bsafenetlt5: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100, appending archiveHash from the height of 200, transactions with ECDSA 384bit
 
@@ -143,8 +228,8 @@ Extract the source code from GitHub and expand
 ```
 $ git clonet https://.../bitcoinj
 $ cd bitcoinj
-$ git checkout bsafe-long-term-20180126  # Use the latest version from the above tag
-$ mvn package
+$ git checkout bsafe-long-term-20180130  # Use the latest version from the above tag
+$ mvn package -DskipTests
 ```
 
 <a name="bitcoinj-configuration">
@@ -177,67 +262,8 @@ $ java -jar tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers=127.0.0.1:200
 
 NOTE) Change the option BSAFENETLT1 to BSAFENETLT2/BSAFENETLT3/BSAFENETLT4/BSAFENETLT5 according to the network.
 
-
-## txrelay
-
-Transfer transactions similar to transactions in the mainnet to the bsafenet by using tools/target/txrelay.jar.
-
-- Start the bitcoind in the mainnet.
-- Start the bitcoind in the bsafenet (The wallet and the rpc shall be enabled).
-
-```
-$ java -jar tools/target/txrelay.jar 192.168.1.1 8333 localhost 20002 user pass
-```
-
-Options are the address and the port (P2P) for the mainnet, the address and the port (P2P) for the bsafenet, rpc user name and rpc password.
-
-# Nodes
-
-Deploy the full nodes (bitcoind) and the SPV nodes (bitcoinj).
-At least 2 full nodes and 1 SPV node are required.
-The number of nodes should be the same at all the networks (bsafenetlt1/2/3/4/5).
-
-# Network
-
-- bsafenetlt1: Original version of BSafe.network
-- bsafenetlt2: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100
-- bsafenetlt3: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100, appending archiveHash from the height of 200
-
-# Transaction
-
-- bsafenetlt4: Original version of BSafe.network with ECDSA 256bit transactions
-- bsafenetlt5: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100, appending archiveHash from the height of 200, transactions with ECDSA 384bit
-
-# Procedure
-
-1. Deploy the full nodes (at least 2 nodes) - performed by the administrator of each node
-2. Deploy the SPV nodes (at least 1 node) - performed by the administrator of each node
-3. (Only for bsafenetlt4 and bsafenetlt5) Run txrelay - performed by one administrator of all the nodes
-4. Confirm P2P Network Connection - performed by the administrator of each node
-5. Prepare network measurement - performed by the administrator of each node
-6. Start mining - performed by the administrator of the full node
-7. Stop after the number of blocks reaches to 300.
-
-# Details
-
-<a name="deploying-full-nodes">
-## Deploying Full Nodes
-
-This procedure will be performed by the administrator of each node.
-
-The administrator creates a data directory and a configuration file.
-```
-$ mkdir bsafenetlt1-a
-$ vi bsafenetlt1-a/bitcoin.conf
-$ bitcoin/src/bitcoind -datadir=bsafenetlt1-a --daemon
-```
-
-NOTE) Change bsafenetlt1 according to the network.
-
-<a name="deploying-spv-nodes">
-## Deploying SPV Nodes
-
-This procedure will be performed by the administrator of each node.
+<a name="bitcoinj-run">
+### Running
 
 Create a data directory and run the following.
 ```
@@ -255,6 +281,33 @@ NOTE) Change bsafenetlt1 according to the network.
 This procedure will be performed by one administrator of all the nodes.
 
 Run txrelay for bsafenetlt4 or txrelay for bsafenetlt5 (TBD).
+
+<!--
+Transfer transactions similar to transactions in the mainnet to the bsafenet by using tools/target/txrelay.jar.
+
+- Start the bitcoind in the mainnet.
+- Start the bitcoind in the bsafenet (The wallet and the rpc shall be enabled).
+
+```
+$ java -jar tools/target/txrelay.jar 192.168.1.1 8333 localhost 20002 user pass
+```
+
+Options are the address and the port (P2P) for the mainnet, the address and the port (P2P) for the bsafenet, rpc user name and rpc password.
+-->
+
+<a name="confirming-p2p-network-connection">
+## Confirming P2P Network Connection
+
+This procedure will be performed by the administrator of each node.
+
+```
+$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1-a getpeers
+```
+
+NOTE) Change bsafenetlt1 according to the network.
+
+If the administrator saves the result, a graph of the P2P network can be drawn later.
+It is better to confirm it from time to time, for example, after restart.
 
 <a name="preparing-network-measurement">
 ## Preparing Network Measurement
@@ -279,6 +332,8 @@ du -s --time $DIR >>datasize.log
 
 NOTE) Change bsafenetlt1 according to the network.
 
+After the experiments, the administrator submits all log files.
+
 <a name="configuration-of-mining">
 ## Configuration of Mining
 
@@ -296,17 +351,3 @@ The bigger this number becomes, the more the success probability of mining will 
 The administrator runs this command at an appropriate interval by cron.
 The mining speed will be change by the range which the nonce will move, the number of the nodes, and the interval of the mining (set by cron).
 The administrator should adjust these parameters.
-
-<a name="confirming-p2p-network-connection">
-## Confirming P2P Network Connection
-
-This procedure will be performed by the administrator of each node.
-
-```
-$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1-a getpeers
-```
-
-NOTE) Change bsafenetlt1 according to the network.
-
-If the administrator saves the result, a graph of the P2P network can be drawn later.
-It is better to confirm it from time to time, for example, after restart.
