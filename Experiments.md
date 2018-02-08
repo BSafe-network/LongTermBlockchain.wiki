@@ -269,8 +269,8 @@ Create a data directory and run the following.
 ```
 $ mkdir bsafenetlt1-a
 $ cd bsafenetlt1-a
-$ java -jar .../tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers='seed address' create
-$ java -jar .../tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers='seed address' sync
+$ java -jar ../tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers='seed address' create
+$ java -jar ../tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers='seed address' sync
 ```
 
 NOTE) Change bsafenetlt1 according to the network.
