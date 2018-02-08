@@ -203,8 +203,8 @@ and deploys the SPV nodes for each scenario.
 <a name="bitcoinj-program"></a>
 ### Program
 
-- GitHub URL (TBD)
-    - tag bsafe-long-term-20180130: BSafe.network + PoW Hash Changed + archiveHash enabled
+- GitHub URL ( https://github.com/BSafe-network/LongTermBlockchain-SPV.git )
+    - tag bsafe-long-term-20180126: BSafe.network + PoW Hash Changed + archiveHash enabled
         - bsafenetlt1: Original version of BSafe.network
         - bsafenetlt2: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100
         - bsafenetlt3: Original version of BSafe.network until the height of 100, changing the PoW hash function from the height of 100, appending archiveHash from the height of 200
@@ -226,9 +226,9 @@ $ sudo apt-get install maven
 Extract the source code from GitHub and expand
 
 ```
-$ git clonet https://.../bitcoinj
+$ git clone https://github.com/BSafe-network/LongTermBlockchain-SPV.git
 $ cd bitcoinj
-$ git checkout bsafe-long-term-20180130  # Use the latest version from the above tag
+$ git checkout bsafe-long-term-20180126  # Use the latest version from the above tag
 $ mvn package -DskipTests
 ```
 
