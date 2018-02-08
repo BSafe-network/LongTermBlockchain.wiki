@@ -128,7 +128,7 @@ Programs included
 Extract the source code from GitHub
 
 ```
-$ git clonet https://.../bitcoin
+$ git clone https://github.com/BSafe-network/LongTermBlockchain.git
 $ cd bitcoin
 $ git checkout bsafe-long-term-20180130 # Use the latest version from the above tag
 $ ./autogen.sh
