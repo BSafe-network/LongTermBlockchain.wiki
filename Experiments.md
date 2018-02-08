@@ -148,12 +148,12 @@ Option of the configure:
 
 Make directories for each instance
 ```
-$ mkdir data-1
+$ mkdir bsafenetlt1-a
 ```
 
 Create bitcoin.conf
 ```
-$ cat data-1/bitcoin.conf
+$ cat bsafenetlt1-a/bitcoin.conf
 bsafenetlt1=1  # or bsafenetlt12 or bsafenetlt3 or bsafenetlt4 or bsafenetlt5
 dnsseed=0
 upnp=0
@@ -174,12 +174,12 @@ The IP address of the seed node described here is the one of Toho University.
 
 start bitcoind
 ```
-$ bitcoin/src/bitcoind -datadir=data-1
+$ bitcoin/src/bitcoind -datadir=bsafenetlt1-a
 ```
 
 execute a command by bitcoin-cli
 ```
-$ bitcoin/src/bitcoin-cli -datadir=data-1 generate 1
+$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1-a generate 1
 ```
 
 The administrator creates a data directory and a configuration file.
