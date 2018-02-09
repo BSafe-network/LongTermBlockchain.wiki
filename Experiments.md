@@ -227,7 +227,7 @@ Extract the source code from GitHub and expand
 
 ```
 $ git clone https://github.com/BSafe-network/LongTermBlockchain-SPV.git
-$ cd bitcoinj
+$ cd LongTermBlockchain-SPV
 $ git checkout bsafe-long-term-20180126  # Use the latest version from the above tag
 $ mvn package -DskipTests
 ```
