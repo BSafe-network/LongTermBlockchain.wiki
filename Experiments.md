@@ -174,19 +174,19 @@ The IP address of the seed node described here is the one of Toho University.
 
 start bitcoind
 ```
-$ bitcoin/src/bitcoind -datadir=bsafenetlt1
+$ LongTermBlockchain/src/bitcoind -datadir=bsafenetlt1
 ```
 
 execute a command by bitcoin-cli
 ```
-$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1 generate 1
+$ LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt1 generate 1
 ```
 
 The administrator creates a data directory and a configuration file.
 ```
 $ mkdir bsafenetlt1
 $ vi bsafenetlt1/bitcoin.conf
-$ bitcoin/src/bitcoind -datadir=bsafenetlt1 --daemon
+$ LongTermBlockchain/src/bitcoind -datadir=bsafenetlt1 --daemon
 ```
 
 NOTE) Change bsafenetlt1 according to the network.
