@@ -148,12 +148,12 @@ Option of the configure:
 
 Make directories for each instance
 ```
-$ mkdir bsafenetlt1-a
+$ mkdir bsafenetlt1
 ```
 
 Create bitcoin.conf
 ```
-$ cat bsafenetlt1-a/bitcoin.conf
+$ cat bsafenetlt1/bitcoin.conf
 bsafenetlt1=1  # or bsafenetlt12 or bsafenetlt3 or bsafenetlt4 or bsafenetlt5
 dnsseed=0
 upnp=0
@@ -174,19 +174,19 @@ The IP address of the seed node described here is the one of Toho University.
 
 start bitcoind
 ```
-$ bitcoin/src/bitcoind -datadir=bsafenetlt1-a
+$ bitcoin/src/bitcoind -datadir=bsafenetlt1
 ```
 
 execute a command by bitcoin-cli
 ```
-$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1-a generate 1
+$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1 generate 1
 ```
 
 The administrator creates a data directory and a configuration file.
 ```
-$ mkdir bsafenetlt1-a
-$ vi bsafenetlt1-a/bitcoin.conf
-$ bitcoin/src/bitcoind -datadir=bsafenetlt1-a --daemon
+$ mkdir bsafenetlt1
+$ vi bsafenetlt1/bitcoin.conf
+$ bitcoin/src/bitcoind -datadir=bsafenetlt1 --daemon
 ```
 
 NOTE) Change bsafenetlt1 according to the network.
@@ -267,8 +267,8 @@ NOTE) Change the option BSAFENETLT1 to BSAFENETLT2/BSAFENETLT3/BSAFENETLT4/BSAFE
 
 Create a data directory and run the following.
 ```
-$ mkdir bsafenetlt1-a
-$ cd bsafenetlt1-a
+$ mkdir bsafenetlt1
+$ cd bsafenetlt1
 $ java -jar ../tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers='seed address' create
 $ java -jar ../tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers='seed address' sync
 ```
@@ -301,7 +301,7 @@ Options are the address and the port (P2P) for the mainnet, the address and the 
 This procedure will be performed by the administrator of each node.
 
 ```
-$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1-a getpeers
+$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1 getpeerinfo
 ```
 
 NOTE) Change bsafenetlt1 according to the network.
@@ -318,7 +318,7 @@ Run the following script by cron every minute.
 ```
 #!/bin/sh
 
-DIR=".../bsafenetlt1-a"
+DIR=".../bsafenetlt1"
 CLI=".../bitcoin/src/bitcoin-cli -datadir=$DIR"
 
 $CLI getblock `$CLI getbestblockhash` | jq -c . >>bestblock.log
@@ -340,7 +340,7 @@ After the experiments, the administrator submits all log files.
 This procedure will be performed by the administrator of each node.
 
 ```
-$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1-a generate 1 100000
+$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1 generate 1 100000
 ```
 
 NOTE) Change bsafenetlt1 according to the network.
