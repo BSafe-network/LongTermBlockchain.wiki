@@ -129,7 +129,7 @@ Extract the source code from GitHub
 
 ```
 $ git clone https://github.com/BSafe-network/LongTermBlockchain.git
-$ cd bitcoin
+$ cd LongTermBlockchain
 $ git checkout bsafe-long-term-20180130 # Use the latest version from the above tag
 $ ./autogen.sh
 $ ./configure
