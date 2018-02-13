@@ -239,7 +239,7 @@ Use tools/target/wallet-tool.jar
 
 #### Create the wallet
 ```
-$ java -jar tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers=127.0.0.1:20001 create
+$ java -jar tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers=202.16.211.119 create
 ```
 
 NOTE) Change the option BSAFENETLT1 to BSAFENETLT2/BSAFENETLT3/BSAFENETLT4/BSAFENETLT5 according to the network.
@@ -248,7 +248,7 @@ After this command, wallet file is generated.
 
 #### Synchronization of the chain
 ```
-$ java -jar tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers=127.0.0.1:20001 sync
+$ java -jar tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers=202.16.211.119 sync
 ```
 
 NOTE) Change the option BSAFENETLT1 to BSAFENETLT2/BSAFENETLT3/BSAFENETLT4/BSAFENETLT5 according to the network.
@@ -257,7 +257,7 @@ After this command, bsafenet.chain file is generated.
 
 #### Display the status
 ```
-$ java -jar tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers=127.0.0.1:20001 dump
+$ java -jar tools/target/wallet-tool.jar --net=BSAFENETLT1 --peers=202.16.211.119 dump
 ```
 
 NOTE) Change the option BSAFENETLT1 to BSAFENETLT2/BSAFENETLT3/BSAFENETLT4/BSAFENETLT5 according to the network.
