@@ -301,7 +301,7 @@ Options are the address and the port (P2P) for the mainnet, the address and the 
 This procedure will be performed by the administrator of each node.
 
 ```
-$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1 getpeerinfo
+$ LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt1 getpeerinfo
 ```
 
 NOTE) Change bsafenetlt1 according to the network.
@@ -319,7 +319,7 @@ Run the following script by cron every minute.
 #!/bin/sh
 
 DIR=".../bsafenetlt1"
-CLI=".../bitcoin/src/bitcoin-cli -datadir=$DIR"
+CLI=".../LongTermBlockchain/src/bitcoin-cli -datadir=$DIR"
 
 $CLI getblock `$CLI getbestblockhash` | jq -c . >>bestblock.log
 $CLI getnettotals | jq -c . >>nettotals.log
@@ -340,7 +340,7 @@ After the experiments, the administrator submits all log files.
 This procedure will be performed by the administrator of each node.
 
 ```
-$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt1 generate 1 100000
+$ LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt1 generate 1 100000
 ```
 
 NOTE) Change bsafenetlt1 according to the network.
