@@ -142,6 +142,8 @@ Option of the configure:
 
 - --with-incompatible-bdb
     - If there is no existing data file using old bdb, it's easy to use a new version of bdb with this option.
+- --without-gui --disable-tests
+    - This program uses OpenSSL 1.0.x as a library. If you use OpenSSL 1.1.x, use this option.
 
 <a name="bitcoin-configuration"></a>
 ### Configuration
