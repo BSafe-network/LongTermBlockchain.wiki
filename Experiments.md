@@ -97,7 +97,7 @@ Functionalities implemented are the following:
 
 # Details
 
-<a name="deploying-full-nodes">
+<a name="deploying-full-nodes"></a>
 ## Deploying Full Nodes
 
 This procedure will be performed by the administrator of each node.
@@ -106,7 +106,7 @@ The administrator deploys bitcoin (a modification to the original bitcoin).
 The administrator sets the network name (bsafenetlt1/bsafenetlt2/bsafenetlt3/bsafenetlt4/bsafenetlt5) as an option,
 and deploys the full nodes for each scenario.
 
-<a name="bitcoin-program">
+<a name="bitcoin-program"></a>
 ### Program
 
 - GitHub URL ( https://github.com/BSafe-network/LongTermBlockchain )
@@ -122,7 +122,7 @@ Programs included
 - bitcoind
 - bitcoin-cli
 
-<a name="bitcoin-build">
+<a name="bitcoin-build"></a>
 ### Build
 
 Extract the source code from GitHub
@@ -143,7 +143,7 @@ Option of the configure:
 - --with-incompatible-bdb
     - If there is no existing data file using old bdb, it's easy to use a new version of bdb with this option.
 
-<a name="bitcoin-configuration">
+<a name="bitcoin-configuration"></a>
 ### Configuration
 
 Make directories for each instance
@@ -169,7 +169,7 @@ seednode=202.16.211.119 # IP address of the seed node
 NOTE) The administrator should change the IP address of the seed node according to their environment.
 The IP address of the seed node described here is the one of Toho University.
 
-<a name="bitcoin-run">
+<a name="bitcoin-run"></a>
 ### Running
 
 start bitcoind
@@ -191,7 +191,7 @@ $ LongTermBlockchain/src/bitcoind -datadir=bsafenetlt1 --daemon
 
 NOTE) Change bsafenetlt1 according to the network.
 
-<a name="deploying-spv-nodes">
+<a name="deploying-spv-nodes"></a>
 ## Deploying SPV Nodes
 
 This procedure will be performed by the administrator of each node.
@@ -200,7 +200,7 @@ The administrator deploys bitcoinj (a modification to the original bitcoinj).
 The administrator sets the network name (bsafenetlt1/bsafenetlt2/bsafenetlt3/bsafenetlt4/bsafenetlt5) as an option,
 and deploys the SPV nodes for each scenario.
 
-<a name="bitcoinj-program">
+<a name="bitcoinj-program"></a>
 ### Program
 
 - GitHub URL ( https://github.com/BSafe-network/LongTermBlockchain-SPV )
@@ -215,7 +215,7 @@ Programs included
 - wallet-tool.jar
 - txrelay.jar
 
-<a name="bitcoinj-build">
+<a name="bitcoinj-build"></a>
 ### Build
 
 ```
@@ -231,7 +231,7 @@ $ git checkout bsafe-long-term-20180126  # Use the tag corresponding to the abov
 $ mvn package -DskipTests
 ```
 
-<a name="bitcoinj-configuration">
+<a name="bitcoinj-configuration"></a>
 ### Configuration
 
 Use tools/target/wallet-tool.jar
@@ -267,7 +267,7 @@ NOTE) Change the option BSAFENETLT1 to BSAFENETLT2/BSAFENETLT3/BSAFENETLT4/BSAFE
 
 NOTE) Change the IP address according to that of the seed node.
 
-<a name="bitcoinj-run">
+<a name="bitcoinj-run"></a>
 ### Running
 
 Create a data directory and run the following.
@@ -282,7 +282,7 @@ NOTE) Change bsafenetlt1 according to the network.
 
 NOTE) Change the IP address according to that of the seed node.
 
-<a name="running-txrelay">
+<a name="running-txrelay"></a>
 ## Running txrelay
 
 This procedure will be performed by the representative administrator.
@@ -370,7 +370,7 @@ $ bitcoin/src/bitcoin-cli -datadir=bsafenetlt5 getbalance
 ...
 ```
 
-<a name="confirming-p2p-network-connection">
+<a name="confirming-p2p-network-connection"></a>
 ## Confirming P2P Network Connection
 
 This procedure will be performed by the administrator of each node.
@@ -384,7 +384,7 @@ NOTE) Change bsafenetlt1 according to the network.
 If the administrator saves the result, a graph of the P2P network can be drawn later.
 It is better to confirm it from time to time, for example, after restart.
 
-<a name="preparing-network-measurement">
+<a name="preparing-network-measurement"></a>
 ## Preparing Network Measurement
 
 This procedure will be performed by the representative administrator.
@@ -409,7 +409,7 @@ NOTE) Change bsafenetlt1 according to the network.
 
 After the experiments, the administrator submits all log files.
 
-<a name="configuration-of-mining">
+<a name="configuration-of-mining"></a>
 ## Configuration of Mining
 
 This procedure will be performed by the administrator of the full nodes.
