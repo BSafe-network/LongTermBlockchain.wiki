@@ -313,6 +313,29 @@ After running the full node of bsafenetlt4 according to [Deploying Full Nodes](#
 $ for i in `seq 300`; do LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt4 generate 1 10000000; done
 ```
 
+By getnewaddress command, the administrator generates a new wallet.
+
+```
+$ LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt4 getnewaddress
+DAMjEzfP5iS5BD9D9jUsQx5BYjsBFr8oYs # wallet address
+```
+
+The administrator confirms the total amount of the wallet.
+
+```
+$ LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt4 getbalance
+1280 # the total amount
+```
+
+The administrator sends all coins to the new address.
+The administrator specifies the address and the total amount output by the above commands.
+
+```
+$ bitcoin/src/bitcoin-cli -datadir=bsafenetlt4 sendtoaddress DAMjEzfP5iS5BD9D9jUsQx5BYjsBFr8oYs 1280 "" "" true
+...
+```
+
+
 ### Saving the coin to the node of bsafenetlt5
 
 After running the full node of bsafenetlt5 according to [Deploying Full Nodes](#deploying-full-nodes), the administrator executes mining to save enough coin to the wallet.
@@ -321,7 +344,7 @@ After running the full node of bsafenetlt5 according to [Deploying Full Nodes](#
 $ for i in `seq 300`; do LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt5 generate 1 10000000; done
 ```
 
-By getnewaddressex command, the administrator generates the secp384r key and adds it to the wallet.
+By getnewaddressex (NOT getnewaddress) command, the administrator generates the secp384r key and adds it to the wallet.
 
 ```
 $ LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt5 getnewaddressex
@@ -417,14 +440,14 @@ After the experiments, the administrator submits all log files.
 This procedure will be performed by the administrator of the full nodes.
 
 ```
-$ LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt1 generate 1 100000
+$ LongTermBlockchain/src/bitcoin-cli -datadir=bsafenetlt1 generate 1 30000000
 ```
 
 NOTE) Change bsafenetlt1 according to the network.
 
-The last option (here, 100000) is the range which the nonce will move.
+The last option (here, 30000000) is the range which the nonce will move.
 The bigger this number becomes, the more the success probability of mining will be and the easier the mining will be.
 
-The administrator runs this command at an appropriate interval by cron.
+The administrator runs this command every 10 minute by cron.
 The mining speed will be change by the range which the nonce will move, the number of the nodes, and the interval of the mining (set by cron).
 The administrator should adjust these parameters.
